@@ -1,4 +1,6 @@
-﻿namespace JogoDosDados.ConsoleApp;
+﻿using System.Security.Cryptography;
+
+namespace JogoDosDados.ConsoleApp;
 /*
 
 */
@@ -6,6 +8,34 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+        while(true)
+        {  
+            Console.Clear();
+            Console.WriteLine("- = - = - = - = - = - = -");
+            Console.WriteLine("Hello, World!");
+            Console.WriteLine("- = - = - = - = - = - = -");
+            Console.WriteLine();
+
+            // Lógica do Jogo
+            Console.Write("Precione ENTER para lançar um dado...");
+            Console.ReadLine();
+            int resultado = RandomNumberGenerator.GetInt32(1, 7);
+
+            Console.WriteLine("- = - = - = - = - = - = -");
+            Console.WriteLine($"O número sorteado foi: {resultado}");
+            Console.WriteLine("- = - = - = - = - = - = -");
+
+            Console.WriteLine();
+            Console.Write("Deseja continuar? (s/N)");
+            string? opcaoContinuar = Console.ReadLine()?.ToUpper();
+
+            if(opcaoContinuar != "S")
+                break;
+
+
+
+
+
+        }
     }
 }
