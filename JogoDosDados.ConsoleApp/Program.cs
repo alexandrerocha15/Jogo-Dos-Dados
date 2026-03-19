@@ -16,6 +16,7 @@ class Program
         while(true)
         {
             int posicaoJogador = 0;
+            int posicaoComputador = 0;
             bool jogoEstaEmAndamento = true;
 
             while (jogoEstaEmAndamento)
@@ -24,19 +25,21 @@ class Program
                 Console.WriteLine("- = - = - = - = - = - = -");
                 Console.WriteLine("Jogo dos dados");
                 Console.WriteLine("- = - = - = - = - = - = -");
+                Console.WriteLine("Rodada do jogador");
+                Console.WriteLine("- = - = - = - = - = - = -");
                 Console.WriteLine();
 
                 // Lógica do Jogo
                 Console.Write("Precione ENTER para lançar um dado...");
                 Console.ReadLine();
 
-                int resultado = RandomNumberGenerator.GetInt32(1, 7);
+                int resultadoJogador = RandomNumberGenerator.GetInt32(1, 7);
 
                 Console.WriteLine("- = - = - = - = - = - = -");
-                Console.WriteLine($"O número sorteado foi: {resultado}");
+                Console.WriteLine($"O número sorteado foi: {resultadoJogador}");
                 Console.WriteLine("- = - = - = - = - = - = -");
 
-                posicaoJogador += resultado;
+                posicaoJogador += resultadoJogador;
                 Console.WriteLine($"Você esta na posição {posicaoJogador} de {limiteLinhaChegada}");
 
                 if (posicaoJogador == 5 || posicaoJogador == 10 || posicaoJogador == 15 ||posicaoJogador == 20 ||  posicaoJogador == 25)
@@ -55,13 +58,47 @@ class Program
                 {
                     Console.WriteLine("Parabéns! Você chegou na linha de chegada.");
                     jogoEstaEmAndamento = false;
+                    Console.Write("Precione ENTER para continuar...");
+                    Console.ReadLine();
+                    continue;
                 }
 
-                Console.Write("Precione ENTER para continuar...");
-                Console.ReadLine();
-            }
+                
 
-            
+                // Implemetnação do turno
+                Console.WriteLine("- = - = - = - = - = - = -");
+                Console.WriteLine("Rodada do Computador");
+                Console.WriteLine("- = - = - = - = - = - = -");
+                Console.WriteLine();
+
+                int resultadoComputador = RandomNumberGenerator.GetInt32(1, 7);
+
+                Console.WriteLine("- = - = - = - = - = - = -");
+                Console.WriteLine($"O número sorteado foi: {resultadoComputador}");
+                Console.WriteLine("- = - = - = - = - = - = -");
+
+                posicaoComputador += resultadoComputador;
+                Console.WriteLine($"O computador esta na posição {posicaoComputador} de {limiteLinhaChegada}");
+
+                if (posicaoComputador == 5 || posicaoComputador == 10 || posicaoComputador == 15 || posicaoJogador == 25)
+                {
+                    Console.WriteLine($"EVENTO: Avanço de {bonusAvancoExtra} casas!");
+                    posicaoComputador += bonusAvancoExtra;
+                }
+
+                else if (posicaoComputador == 7 || posicaoComputador == 13 || posicaoComputador == 20)
+                {
+                    Console.WriteLine($"EVENTO: Recuo de {bonusAvancoExtra} casas!");
+                    posicaoComputador -= penalidadeRecuo;
+                }
+
+                if (posicaoComputador >= limiteLinhaChegada)
+                {
+                    Console.WriteLine("Que pena! O computador alcançou a linha de chegada.");
+                    jogoEstaEmAndamento = false;
+                }
+
+            }
             
             Console.WriteLine();
             Console.Write("Deseja continuar? (s/N)");
